@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Security Initiative</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <style>
+      :root {
+        --primary: #2d6a4f;
+        --secondary: #95d5b2;
+        --dark: #1b4332;
+        --light: #f8f9fa;
+      }
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        margin: 0;
+        background: var(--light);
+        color: #333;
+        line-height: 1.6;
+      }
+
+      header {
+        background: var(--primary);
+        color: white;
+        padding: 3rem 5% 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        z-index: 100;
+      }
+      .hero {
+        padding: 100px 5%;
+        text-align: center;
+        background: white;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      /* Gallery Styles */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .gallery-item {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: #ddd;
+        transition: transform 0.3s ease;
+      }
+      .gallery-item:hover {
+        transform: scale(1.03);
+      }
+
+      .btn {
+        background: var(--primary);
+        color: white;
+        padding: 15px 30px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+      }
+      .loading {
+        background: #eee;
+        color: transparent;
+        border-radius: 4px;
+      }
+
+      section:nth-child(even) {
+        background: #fff;
+      }
+      footer {
+        background: var(--dark);
+        color: white;
+        text-align: center;
+        padding: 40px;
+        margin-top: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><strong>🍎 FoodShare Project</strong></div>
+      <nav>
+        <a
+          href="#about"
+          style="color: white; margin-left: 20px; text-decoration: none"
+          >About</a
+        >
+        <a
+          href="#gallery"
+          style="color: white; margin-left: 20px; text-decoration: none"
+          >Gallery</a
+        >
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1 id="hero-title" class="loading">Main Headline</h1>
+      <p
+        id="hero-desc"
+        style="max-width: 600px; margin: 0 auto 20px"
+        class="loading"
+      >
+        Subheadline description goes here.
+      </p>
+      <a href="#" class="btn">Donate Now</a>
+    </section>
+
+    <section id="about" class="container">
+      <div class="grid">
+        <div>
+          <h2 id="about-title" class="loading">About Us</h2>
+          <p id="about-body" class="loading">
+            Our mission and values description...
+          </p>
+        </div>
+        <div
+          style="
+            background: var(--secondary);
+            padding: 40px;
+            border-radius: 12px;
+            color: var(--dark);
+          "
+        >
+          <h3>Our Impact</h3>
+          <h1 id="impact-stat" style="margin: 0; font-size: 3rem">0</h1>
+          <p>Meals distributed this year alone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="container">
+      <h2>Community in Action</h2>
+      <div class="gallery-grid">
+        <img id="gallery-1" class="gallery-item" src="" alt="Gallery Image 1" />
+        <img id="gallery-2" class="gallery-item" src="" alt="Gallery Image 2" />
+        <img id="gallery-3" class="gallery-item" src="" alt="Gallery Image 3" />
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 FoodShare Project. Powered by Google Sheets.</p>
+    </footer>
+
+    <script>
+      // Using the OpenSheet method we discussed
+      const SHEET_URL =
+        "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYo4dlRE96pNGaV9BtcRt_BNL38lBMbGk5pa_0JAxzRq-P1znyTwHSU3Ya9xOxz6AFOHLH0FPufi5i/pub?output=csv";
+
+      function loadContent() {
+        Papa.parse(SHEET_URL, {
+          download: true,
+          header: true,
+          skipEmptyLines: true, // Prevents errors from empty rows
+          complete: function (results) {
+            const data = results.data;
+
+            data.forEach((row) => {
+              // 1. Find the element
+              const element = document.getElementById(row.element_id);
+
+              // 2. ONLY proceed if the element actually exists on the page
+              if (element) {
+                if (element.tagName === "IMG") {
+                  // Update image source
+                  element.src = row.content;
+                } else {
+                  // Update text content
+                  element.innerText = row.content;
+                }
+                // Remove the loading style
+                element.classList.remove("loading");
+              }
+            });
+          },
+          error: function (err) {
+            console.error("Error parsing CSV:", err);
+          },
+        });
+      }
+
+      window.onload = loadContent;
+    </script>
+  </body>
+</html>
