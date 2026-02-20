@@ -1,201 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Food Security Initiative</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <title>Home — Anchor Meals</title>
     <style>
-      :root {
-        --primary: #2d6a4f;
-        --secondary: #95d5b2;
-        --dark: #1b4332;
-        --light: #f8f9fa;
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
       body {
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        margin: 0;
-        background: var(--light);
-        color: #333;
+        font-family: "Georgia", "Times New Roman", serif;
         line-height: 1.6;
+        color: #2c1810;
+        background: #faf8f5;
       }
-
-      header {
-        background: var(--primary);
-        color: white;
-        padding: 3rem 5% 1rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        position: sticky;
-        z-index: 100;
+      .site-header {
+        background: #5c4033;
+        color: #f5f0e8;
+        padding: 1rem 2rem;
+      }
+      .site-header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      nav {
+        margin-top: 0.75rem;
+      }
+      nav a {
+        color: #e8dcc8;
+        text-decoration: none;
+        margin-right: 1.25rem;
+        font-size: 0.95rem;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      h2 {
+        color: #5c4033;
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #c4a77d;
+        padding-bottom: 0.5rem;
+      }
+      p {
+        margin-bottom: 1rem;
       }
       .hero {
-        padding: 100px 5%;
         text-align: center;
-        background: white;
-      }
-
-      .container {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 60px 20px;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 30px;
-      }
-
-      /* Gallery Styles */
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 15px;
-        margin-top: 20px;
-      }
-      .gallery-item {
-        width: 100%;
-        height: 250px;
-        object-fit: cover;
+        padding: 3rem 1rem;
+        background: linear-gradient(135deg, #e8dcc8 0%, #d4c4a8 100%);
         border-radius: 8px;
-        background: #ddd;
-        transition: transform 0.3s ease;
+        margin-bottom: 2rem;
       }
-      .gallery-item:hover {
-        transform: scale(1.03);
+      .hero h2 {
+        border: none;
+        margin-bottom: 0.5rem;
       }
-
-      .btn {
-        background: var(--primary);
-        color: white;
-        padding: 15px 30px;
-        text-decoration: none;
-        border-radius: 5px;
-        font-weight: bold;
-        display: inline-block;
+      .hero p {
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 1rem;
       }
-      .loading {
-        background: #eee;
-        color: transparent;
-        border-radius: 4px;
-      }
-
-      section:nth-child(even) {
-        background: #fff;
-      }
-      footer {
-        background: var(--dark);
-        color: white;
+      .footer {
         text-align: center;
-        padding: 40px;
-        margin-top: 60px;
+        padding: 1.5rem;
+        background: #5c4033;
+        color: #e8dcc8;
+        font-size: 0.9rem;
+        margin-top: 3rem;
       }
     </style>
   </head>
   <body>
-    <header>
-      <div class="logo"><strong>🍎 FoodShare Project</strong></div>
+    <header class="site-header">
+      <h1>Anchor Meals</h1>
       <nav>
-        <a
-          href="#about"
-          style="color: white; margin-left: 20px; text-decoration: none"
-          >About</a
-        >
-        <a
-          href="#gallery"
-          style="color: white; margin-left: 20px; text-decoration: none"
-          >Gallery</a
-        >
+        <a href="index.html">Home</a>
+        <a href="wholesome-10.html">The Wholesome 10</a>
+        <a href="seasoning-pack.html">Seasoning Pack</a>
+        <a href="recipe-ideas.html">Recipe Ideas</a>
+        <a href="shopping-guides.html">Shopping Guides</a>
+        <a href="community.html">Resources</a>
+        <a href="members.html">Members</a>
       </nav>
     </header>
 
-    <section class="hero">
-      <h1 id="hero-title" class="loading">Main Headline</h1>
-      <p
-        id="hero-desc"
-        style="max-width: 600px; margin: 0 auto 20px"
-        class="loading"
-      >
-        Subheadline description goes here.
-      </p>
-      <a href="#" class="btn">Donate Now</a>
-    </section>
+    <main>
+      <section class="hero">
+        <h2>Welcome</h2>
+        <p>
+          Stability through nutrition: Meals that anchor your health and your
+          budget.
+        </p>
+      </section>
 
-    <section id="about" class="container">
-      <div class="grid">
-        <div>
-          <h2 id="about-title" class="loading">About Us</h2>
-          <p id="about-body" class="loading">
-            Our mission and values description...
-          </p>
-        </div>
-        <div
-          style="
-            background: var(--secondary);
-            padding: 40px;
-            border-radius: 12px;
-            color: var(--dark);
-          "
-        >
-          <h3>Our Impact</h3>
-          <h1 id="impact-stat" style="margin: 0; font-size: 3rem">0</h1>
-          <p>Meals distributed this year alone.</p>
-        </div>
-      </div>
-    </section>
+      <section>
+        <h2>Our Mission</h2>
+        <p>
+          Our mission is to provide a foundation for food security by proving
+          that healthy, delicious meals are possible on any budget. Through
+          &ldquo;The Wholesome 10&rdquo; and strategic shopping education, we
+          empower families to eat well for under $2.00 per person.
+        </p>
+      </section>
 
-    <section id="gallery" class="container">
-      <h2>Community in Action</h2>
-      <div class="gallery-grid">
-        <img id="gallery-1" class="gallery-item" src="" alt="Gallery Image 1" />
-        <img id="gallery-2" class="gallery-item" src="" alt="Gallery Image 2" />
-        <img id="gallery-3" class="gallery-item" src="" alt="Gallery Image 3" />
-      </div>
-    </section>
+      <section>
+        <h2>About Us</h2>
+        <p>
+          Anchor Meals is a non-profit initiative dedicated to culinary education
+          and budget-friendly recipe development. We focus on utilizing standard
+          grocery store ingredients and a universal seasoning kit to eliminate
+          the high &ldquo;startup cost&rdquo; of flavorful cooking.
+        </p>
+        <p>
+          Every recipe we create is designed to be realistic for busy households
+          working within tight budgets. Our goal is to give families confidence
+          in the kitchen and a reliable &ldquo;anchor&rdquo; of recipes and
+          skills they can return to week after week.
+        </p>
+      </section>
+    </main>
 
-    <footer>
-      <p>&copy; 2026 FoodShare Project. Powered by Google Sheets.</p>
+    <footer class="footer">
+      &copy; 2024 Anchor Meals. Good food for everyone.
     </footer>
-
-    <script>
-      // Using the OpenSheet method we discussed
-      const SHEET_URL =
-        "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYo4dlRE96pNGaV9BtcRt_BNL38lBMbGk5pa_0JAxzRq-P1znyTwHSU3Ya9xOxz6AFOHLH0FPufi5i/pub?output=csv";
-
-      function loadContent() {
-        Papa.parse(SHEET_URL, {
-          download: true,
-          header: true,
-          skipEmptyLines: true, // Prevents errors from empty rows
-          complete: function (results) {
-            const data = results.data;
-
-            data.forEach((row) => {
-              // 1. Find the element
-              const element = document.getElementById(row.element_id);
-
-              // 2. ONLY proceed if the element actually exists on the page
-              if (element) {
-                if (element.tagName === "IMG") {
-                  // Update image source
-                  element.src = row.content;
-                } else {
-                  // Update text content
-                  element.innerText = row.content;
-                }
-                // Remove the loading style
-                element.classList.remove("loading");
-              }
-            });
-          },
-          error: function (err) {
-            console.error("Error parsing CSV:", err);
-          },
-        });
-      }
-
-      window.onload = loadContent;
-    </script>
   </body>
 </html>

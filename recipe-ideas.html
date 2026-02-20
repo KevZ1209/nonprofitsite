@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Ideas — Anchor Meals</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Georgia", "Times New Roman", serif;
+        line-height: 1.6;
+        color: #2c1810;
+        background: #faf8f5;
+      }
+      .site-header {
+        background: #5c4033;
+        color: #f5f0e8;
+        padding: 1rem 2rem;
+      }
+      .site-header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      nav {
+        margin-top: 0.75rem;
+      }
+      nav a {
+        color: #e8dcc8;
+        text-decoration: none;
+        margin-right: 1.25rem;
+        font-size: 0.95rem;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      h2 {
+        color: #5c4033;
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #c4a77d;
+        padding-bottom: 0.5rem;
+      }
+      .tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+      .tabs a {
+        display: inline-block;
+        padding: 0.6rem 1rem;
+        background: #e8dcc8;
+        color: #5c4033;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+      }
+      .tabs a:hover {
+        background: #d4c4a8;
+      }
+      .blog-section {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #e0d4c4;
+      }
+      .blog-section:last-of-type {
+        border-bottom: none;
+      }
+      .blog-section h3 {
+        color: #5c4033;
+        font-size: 1.35rem;
+        margin-bottom: 0.75rem;
+        scroll-margin-top: 1rem;
+      }
+      .blog-section img {
+        width: 100%;
+        max-width: 500px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin: 0.5rem 0 1rem;
+      }
+      p {
+        margin-bottom: 1rem;
+      }
+      .footer {
+        text-align: center;
+        padding: 1.5rem;
+        background: #5c4033;
+        color: #e8dcc8;
+        font-size: 0.9rem;
+        margin-top: 3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Anchor Meals</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="wholesome-10.html">The Wholesome 10</a>
+        <a href="seasoning-pack.html">Seasoning Pack</a>
+        <a href="recipe-ideas.html">Recipe Ideas</a>
+        <a href="shopping-guides.html">Shopping Guides</a>
+        <a href="community.html">Resources</a>
+        <a href="members.html">Members</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Recipe Ideas</h2>
+      <p>
+        New ideas that extend The Wholesome 10. Each concept focuses on cost
+        breakdowns to help keep every plate under $2.00 per person.
+      </p>
+
+      <div class="tabs">
+        <a href="#quick-classics">Quick Classics</a>
+        <a href="#hearty-bases">Hearty Bases</a>
+        <a href="#alternative-proteins">Alternative Proteins</a>
+      </div>
+
+      <article id="quick-classics" class="blog-section">
+        <h3>Quick Classics: Fried Rice &amp; Chow Mein</h3>
+        <img src="https://picsum.photos/500/220?random=rice" alt="" />
+        <p>
+          Quick Classics use leftover rice or noodles plus frozen vegetables to
+          create fast, filling meals. Fried Rice and Chow Mein both lean on the
+          Seasoning Pack and pantry staples like eggs, soy sauce, and oil.
+        </p>
+        <p>
+          <strong>Cost breakdown example (Fried Rice):</strong> rice, egg, mixed
+          vegetables, and seasoning typically keep the dish under $1.50 per
+          person when bought in bulk bags or store brands, leaving room in the
+          $2.00 budget for fruit or a simple side.
+        </p>
+      </article>
+
+      <article id="hearty-bases" class="blog-section">
+        <h3>Hearty Bases: Lentil Soup &amp; Bean Chili</h3>
+        <img src="https://picsum.photos/500/220?random=soup" alt="" />
+        <p>
+          Hearty Bases are soups and stews that stretch across multiple meals.
+          Lentil Soup and Bean Chili rely on dried or canned legumes, onions,
+          and tomatoes plus thyme, paprika, and oregano from the Seasoning Pack.
+        </p>
+        <p>
+          <strong>Cost breakdown example (Lentil Soup):</strong> a pound of
+          lentils, a few carrots, an onion, and broth or water can serve 4–6
+          people for well under $2.00 per person, especially when paired with
+          discount-store bread or homemade flatbreads.
+        </p>
+      </article>
+
+      <article id="alternative-proteins" class="blog-section">
+        <h3>Alternative Proteins: Canned Fish &amp; Egg-Based Dishes</h3>
+        <img src="https://picsum.photos/500/220?random=protein" alt="" />
+        <p>
+          Alternative Proteins showcase canned tuna or salmon and eggs as
+          affordable, shelf-stable options. Canned fish salads, egg bakes, and
+          skillet scrambles can be flavored with lemon pepper, paprika, and
+          herbs from the Seasoning Pack.
+        </p>
+        <p>
+          <strong>Cost breakdown example:</strong> when you buy eggs and canned
+          fish on sale or with rewards, protein-rich meals often land near
+          $1.75–$2.00 per person, making room in the budget for vegetables,
+          grains, and fruit.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      &copy; 2024 Anchor Meals. Good food for everyone.
+    </footer>
+  </body>
+</html>
